@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta 
+        name="viewport" 
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ElimCafe | Gestión de Pedidos</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link 
+        rel="preconnect" 
+        href="https://fonts.gstatic.com" 
+        crossorigin
+    >
+
+    <link 
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" 
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div>
+
+            <!-- LOGO -->
+
+            <div class="logo-area">
+
+                <div class="logo-circle">
+                    ☕
+                </div>
+
+                <div>
+
+                    <h1>ElimCafe</h1>
+
+                    <p>
+                        Administración Cafetería
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- MENU -->
+
+            <nav class="menu">
+
+                <button class="menu-btn active">
+
+                    <span>📋</span>
+
+                    Pedidos
+
+                </button>
+
+                <button class="menu-btn">
+
+                    <span>🥤</span>
+
+                    Bebidas
+
+                </button>
+
+                <button class="menu-btn">
+
+                    <span>🍰</span>
+
+                    Comidas
+
+                </button>
+
+                <button class="menu-btn">
+
+                    <span>📊</span>
+
+                    Estadísticas
+
+                </button>
+
+            </nav>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <p>
+                ElimCafe © 2026
+            </p>
+
+        </div>
+
+    </aside>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+        <!-- =========================
+             PEDIDOS
+        ========================== -->
+
+        <section 
+            id="pedidosSection"
+            class="page-section active-section"
+        >
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h2>
+                        Gestión de Pedidos
+                    </h2>
+
+                    <p>
+                        Administra bebidas y comidas
+                    </p>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="notification-btn">
+                        🔔
+                    </button>
+
+                    <div class="admin-profile">
+
+                        <div class="admin-avatar">
+                            E
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                Administrador
+                            </h4>
+
+                            <span>
+                                ElimCafe
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon beige">
+                        ☕
+                    </div>
+
+                    <div>
+
+                        <h3 id="totalPedidos">
+                            0
+                        </h3>
+
+                        <p>
+                            Pedidos Totales
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon chocolate">
+                        🥤
+                    </div>
+
+                    <div>
+
+                        <h3 id="totalBebidas">
+                            0
+                        </h3>
+
+                        <p>
+                            Bebidas
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon black">
+                        🍰
+                    </div>
+
+                    <div>
+
+                        <h3 id="totalComidas">
+                            0
+                        </h3>
+
+                        <p>
+                            Comidas
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon white">
+                        💰
+                    </div>
+
+                    <div>
+
+                        <h3 id="totalGanancias">
+                            $0
+                        </h3>
+
+                        <p>
+                            Ganancias
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FORM -->
+
+            <section class="form-section">
+
+                <div class="section-title">
+
+                    <h3>
+                        Nuevo Pedido
+                    </h3>
+
+                    <p>
+                        Agrega bebidas o comidas
+                    </p>
+
+                </div>
+
+                <form 
+                    id="pedidoForm"
+                    class="pedido-form"
+                >
+
+                    <div class="input-group">
+
+                        <label>
+                            Cliente
+                        </label>
+
+                        <input 
+                            type="text"
+                            id="cliente"
+                            placeholder="Ej: Angela"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>
+                            Producto
+                        </label>
+
+                        <input 
+                            type="text"
+                            id="producto"
+                            placeholder="Ej: Latte"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>
+                            Categoría
+                        </label>
+
+                        <select 
+                            id="categoria"
+                            required
+                        >
+
+                            <option value="">
+                                Seleccionar
+                            </option>
+
+                            <option value="Bebida">
+                                Bebida
+                            </option>
+
+                            <option value="Comida">
+                                Comida
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>
+                            Precio
+                        </label>
+
+                        <input 
+                            type="number"
+                            id="precio"
+                            placeholder="$0"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>
+                            Estado
+                        </label>
+
+                        <select 
+                            id="estado"
+                            required
+                        >
+
+                            <option value="Pendiente">
+                                Pendiente
+                            </option>
+
+                            <option value="Preparando">
+                                Preparando
+                            </option>
+
+                            <option value="Entregado">
+                                Entregado
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button 
+                        type="submit"
+                        class="add-btn"
+                    >
+
+                        + Agregar Pedido
+
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- ORDERS -->
+
+            <section class="orders-section">
+
+                <div class="section-title">
+
+                    <h3>
+                        Pedidos Activos
+                    </h3>
+
+                    <p>
+                        Gestión rápida de pedidos
+                    </p>
+
+                </div>
+
+                <!-- FILTERS -->
+
+                <div class="filters">
+
+                    <button 
+                        class="filter-btn active"
+                        data-filter="Todos"
+                    >
+                        Todos
+                    </button>
+
+                    <button 
+                        class="filter-btn"
+                        data-filter="Bebida"
+                    >
+                        Bebidas
+                    </button>
+
+                    <button 
+                        class="filter-btn"
+                        data-filter="Comida"
+                    >
+                        Comidas
+                    </button>
+
+                </div>
+
+                <!-- ORDERS CONTAINER -->
+
+                <div 
+                    id="ordersContainer"
+                    class="orders-container"
+                >
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- =========================
+             BEBIDAS
+        ========================== -->
+
+        <section 
+            id="bebidasSection"
+            class="page-section"
+        >
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Bebidas
+                    </h2>
+
+                    <p>
+                        Gestión de productos líquidos
+                    </p>
+
+                </div>
+
+                <button 
+                    class="section-add-btn"
+                    id="addBebidaBtn"
+                >
+
+                    + Agregar Bebida
+
+                </button>
+
+            </div>
+
+            <!-- GRID -->
+
+            <div 
+                class="category-grid"
+                id="bebidasGrid"
+            >
+
+                <div class="category-card">
+
+                    <h4>
+                        ☕ Latte
+                    </h4>
+
+                    <span>
+                        $4500
+                    </span>
+
+                </div>
+
+                <div class="category-card">
+
+                    <h4>
+                        🥤 Frappuccino
+                    </h4>
+
+                    <span>
+                        $6200
+                    </span>
+
+                </div>
+
+                <div class="category-card">
+
+                    <h4>
+                        🍫 Mocha
+                    </h4>
+
+                    <span>
+                        $5300
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+             COMIDAS
+        ========================== -->
+
+        <section 
+            id="comidasSection"
+            class="page-section"
+        >
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Comidas
+                    </h2>
+
+                    <p>
+                        Gestión de cocina
+                    </p>
+
+                </div>
+
+                <button 
+                    class="section-add-btn"
+                    id="addComidaBtn"
+                >
+
+                    + Agregar Comida
+
+                </button>
+
+            </div>
+
+            <!-- GRID -->
+
+            <div 
+                class="category-grid"
+                id="comidasGrid"
+            >
+
+                <div class="category-card">
+
+                    <h4>
+                        🥐 Medialunas
+                    </h4>
+
+                    <span>
+                        $2200
+                    </span>
+
+                </div>
+
+                <div class="category-card">
+
+                    <h4>
+                        🍰 Cheesecake
+                    </h4>
+
+                    <span>
+                        $5500
+                    </span>
+
+                </div>
+
+                <div class="category-card">
+
+                    <h4>
+                        🧇 Waffles
+                    </h4>
+
+                    <span>
+                        $6500
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+             ESTADISTICAS
+        ========================== -->
+
+        <section 
+            id="estadisticasSection"
+            class="page-section"
+        >
+
+            <!-- HEADER -->
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Estadísticas
+                    </h2>
+
+                    <p>
+                        Resumen diario de ventas
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- TOP STATS -->
+
+            <div class="stats-grid stats-dashboard-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon chocolate">
+                        🥤
+                    </div>
+
+                    <div>
+
+                        <h3 id="bebidasVendidasHoy">
+                            0
+                        </h3>
+
+                        <p>
+                            Bebidas vendidas
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon black">
+                        🍰
+                    </div>
+
+                    <div>
+
+                        <h3 id="comidasVendidasHoy">
+                            0
+                        </h3>
+
+                        <p>
+                            Comidas vendidas
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon beige">
+                        💰
+                    </div>
+
+                    <div>
+
+                        <h3 id="gananciasHoy">
+                            $0
+                        </h3>
+
+                        <p>
+                            Ganancias del día
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon white">
+                        ⭐
+                    </div>
+
+                    <div>
+
+                        <h3 id="productoTop">
+                            Latte
+                        </h3>
+
+                        <p>
+                            Más vendido
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- NEW STATS SECTION -->
+
+            <div class="analytics-wrapper">
+
+                <!-- VENTAS -->
+
+                <div class="analytics-card">
+
+                    <div class="analytics-title">
+
+                        <h3>
+                            Ventas del Día
+                        </h3>
+
+                    </div>
+
+                    <div 
+                        class="sales-list"
+                        id="salesList"
+                    >
+
+                    </div>
+
+                </div>
+
+                <!-- PRODUCTOS -->
+
+                <div class="analytics-card">
+
+                    <div class="analytics-title">
+
+                        <h3>
+                            Productos Más Vendidos
+                        </h3>
+
+                    </div>
+
+                    <div 
+                        class="top-products-list"
+                        id="topProductsList"
+                    >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JS -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
